@@ -1,0 +1,96 @@
+<app-navbar></app-navbar>
+
+<div class="page-container">
+  @if (claim) {
+    <div class="header-actions">
+      <h2>Review Claim {{ claim.claimNumber }}</h2>
+      <div class="actions">
+        <app-status-badge [status]="claim.status"></app-status-badge>
+        
+        @if (!claim.assigneeId) {
+          <button class="primary-btn" (click)="assignToMe()">Assign to Me</button>
+        }
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="main-content">
+        <div class="card mb-4">
+          <h3>Claim Details</h3>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="label">Type</span>
+              <span>{{ claim.claimType }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Market</span>
+              <span>{{ claim.market }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Estimated Loss</span>
+              <span>{{ claim.estimatedLoss | currency }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Assignee ID</span>
+              <span>{{ claim.assigneeId || 'Unassigned' }}</span>
+            </div>
+          </div>
+          <div class="description mt-3">
+            <span class="label">Description</span>
+            <p>{{ claim.description }}</p>
+          </div>
+        </div>
+
+        @if (claim.assigneeId === currentUser?.userId && claim.status !== 'SETTLED' && claim.status !== 'REJECTED' && claim.status !== 'WITHDRAWN') {
+          <div class="card mb-4 action-panel">
+            <h3>Staff Actions</h3>
+            <div class="action-buttons">
+              <button class="btn-request" (click)="requestInfo()">Request Info</button>
+              <button class="btn-reject" (click)="reject()">Reject</button>
+              <div class="settle-group">
+                <input type="number" [(ngModel)]="settleAmount" placeholder="Settle Amt">
+                <button class="btn-approve" (click)="approve()">Approve & Settle</button>
+              </div>
+            </div>
+          </div>
+        }
+
+        <div class="card">
+          <h3>Internal Notes & Communication</h3>
+          <div class="notes-list">
+            @for (note of notes; track note.id) {
+              <div class="note" [class.staff-note]="note.authorId === currentUser?.userId">
+                <div class="note-header">
+                  <strong>User {{ note.authorId }}</strong>
+                  <span class="date">{{ note.createdAt | date:'short' }}</span>
+                </div>
+                <div class="note-content">{{ note.content }}</div>
+              </div>
+            }
+          </div>
+
+          <div class="add-note-form mt-3">
+            <textarea [(ngModel)]="newNote" rows="3" placeholder="Add a note..."></textarea>
+            <button class="primary-btn mt-2" (click)="submitNote()">Add Note</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="card">
+          <h3>History</h3>
+          <div class="timeline">
+            @for (event of events; track event.id) {
+              <div class="timeline-item">
+                <div class="timeline-date">{{ event.timestamp | date:'short' }}</div>
+                <div class="timeline-content">
+                  <strong>{{ event.eventType.replace('_', ' ') }}</strong>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

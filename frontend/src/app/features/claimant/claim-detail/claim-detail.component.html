@@ -1,0 +1,94 @@
+<app-navbar></app-navbar>
+
+<div class="page-container">
+  @if (claim) {
+    <div class="header-actions">
+      <h2>Claim {{ claim.claimNumber }}</h2>
+      <div class="actions">
+        <app-status-badge [status]="claim.status"></app-status-badge>
+        @if (claim.status === 'SUBMITTED' || claim.status === 'INFO_REQUIRED') {
+          <button class="secondary-btn" (click)="withdrawClaim()">Withdraw</button>
+        }
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="main-content">
+        <div class="card mb-4">
+          <h3>Claim Details</h3>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="label">Type</span>
+              <span>{{ claim.claimType }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Market</span>
+              <span>{{ claim.market }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Policy Number</span>
+              <span>{{ claim.policyNumber }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Estimated Loss</span>
+              <span>{{ claim.estimatedLoss | currency }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Incident Date</span>
+              <span>{{ claim.incidentDate | date:'medium' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Location</span>
+              <span>{{ claim.incidentLocation }}</span>
+            </div>
+          </div>
+          <div class="description mt-3">
+            <span class="label">Description</span>
+            <p>{{ claim.description }}</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Communication</h3>
+          <div class="notes-list">
+            @for (note of notes; track note.id) {
+              <div class="note" [class.info-request]="note.isInfoRequest">
+                <div class="note-header">
+                  <strong>User {{ note.authorId }}</strong>
+                  <span class="date">{{ note.createdAt | date:'short' }}</span>
+                </div>
+                <div class="note-content">{{ note.content }}</div>
+              </div>
+            }
+          </div>
+
+          @if (claim.status === 'INFO_REQUIRED' || claim.status === 'SUBMITTED' || claim.status === 'IN_REVIEW') {
+            <div class="add-note-form mt-3">
+              <textarea [(ngModel)]="newNote" rows="3" placeholder="Add a note or respond to info request..."></textarea>
+              <button class="primary-btn mt-2" (click)="submitNote()">Send Note</button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="card">
+          <h3>History</h3>
+          <div class="timeline">
+            @for (event of events; track event.id) {
+              <div class="timeline-item">
+                <div class="timeline-date">{{ event.timestamp | date:'short' }}</div>
+                <div class="timeline-content">
+                  <strong>{{ event.eventType.replace('_', ' ') }}</strong>
+                  @if (event.newStatus) {
+                    <div>Status changed to {{ event.newStatus }}</div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

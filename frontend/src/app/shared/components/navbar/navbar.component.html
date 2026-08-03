@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <div class="navbar-left">
+    <div class="logo">Chubb Claims</div>
+    <div class="nav-links">
+      @if (user?.role === 'CLAIMANT') {
+        <a routerLink="/claimant/submit-claim">Submit Claim</a>
+        <a routerLink="/claimant/my-claims">My Claims</a>
+      } @else if (user?.role === 'CLAIMS_OFFICER' || user?.role === 'MANAGER') {
+        <a routerLink="/staff/claims-queue">Claims Queue</a>
+        <a routerLink="/staff/dashboard">Dashboard</a>
+      }
+    </div>
+  </div>
+  <div class="navbar-right">
+    <span class="user-email">{{ user?.email }}</span>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</nav>

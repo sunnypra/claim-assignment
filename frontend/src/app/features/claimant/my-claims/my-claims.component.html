@@ -1,0 +1,36 @@
+<app-navbar></app-navbar>
+
+<div class="page-container">
+  <h2>My Claims</h2>
+  
+  @if (claims.length === 0) {
+    <div class="empty-state">
+      You have not submitted any claims yet.
+    </div>
+  } @else {
+    <div class="claims-list">
+      @for (claim of claims; track claim.id) {
+        <div class="claim-card" (click)="viewDetail(claim.id)">
+          <div class="claim-header">
+            <h3>{{ claim.claimNumber }}</h3>
+            <app-status-badge [status]="claim.status"></app-status-badge>
+          </div>
+          <div class="claim-details">
+            <div class="detail-item">
+              <span class="label">Type:</span>
+              <span>{{ claim.claimType }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Date:</span>
+              <span>{{ claim.createdAt | date:'shortDate' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Estimated Loss:</span>
+              <span>{{ claim.estimatedLoss | currency }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

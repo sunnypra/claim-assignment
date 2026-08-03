@@ -1,0 +1,58 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Register Account</h2>
+    
+    @if (error) {
+      <div class="error-msg">{{ error }}</div>
+    }
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" [(ngModel)]="userData.firstName" required>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" [(ngModel)]="userData.lastName" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" [(ngModel)]="userData.email" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" [(ngModel)]="userData.password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role</label>
+        <select id="role" name="role" [(ngModel)]="userData.role">
+          <option value="CLAIMANT">Claimant</option>
+          <option value="CLAIMS_OFFICER">Claims Officer</option>
+          <option value="MANAGER">Manager</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="market">Market</label>
+        <select id="market" name="market" [(ngModel)]="userData.market">
+          <option value="SINGAPORE">Singapore</option>
+          <option value="MALAYSIA">Malaysia</option>
+          <option value="AUSTRALIA">Australia</option>
+          <option value="HONG_KONG">Hong Kong</option>
+          <option value="VIETNAM">Vietnam</option>
+        </select>
+      </div>
+      
+      <button type="submit" class="primary-btn full-width">Register</button>
+    </form>
+    
+    <div class="auth-footer">
+      Already have an account? <a routerLink="/login">Login here</a>
+    </div>
+  </div>
+</div>

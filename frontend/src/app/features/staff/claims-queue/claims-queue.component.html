@@ -1,0 +1,62 @@
+<app-navbar></app-navbar>
+
+<div class="page-container">
+  <h2>Claims Queue</h2>
+
+  <div class="card mb-4">
+    <div class="filters">
+      <div class="filter-group">
+        <label>Status</label>
+        <select [(ngModel)]="filterStatus" (change)="applyFilters()">
+          <option value="">All</option>
+          <option value="SUBMITTED">Submitted</option>
+          <option value="IN_REVIEW">In Review</option>
+          <option value="INFO_REQUIRED">Info Required</option>
+          <option value="APPROVED">Approved</option>
+          <option value="SETTLED">Settled</option>
+          <option value="REJECTED">Rejected</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Type</label>
+        <select [(ngModel)]="filterType" (change)="applyFilters()">
+          <option value="">All</option>
+          <option value="MOTOR">Motor</option>
+          <option value="PROPERTY">Property</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card table-card">
+    <table class="claims-table">
+      <thead>
+        <tr>
+          <th>Claim #</th>
+          <th>Type</th>
+          <th>Market</th>
+          <th>Status</th>
+          <th>Est. Loss</th>
+          <th>Date Submitted</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (claim of filteredClaims; track claim.id) {
+          <tr (click)="viewReview(claim.id)">
+            <td>{{ claim.claimNumber }}</td>
+            <td>{{ claim.claimType }}</td>
+            <td>{{ claim.market }}</td>
+            <td><app-status-badge [status]="claim.status"></app-status-badge></td>
+            <td>{{ claim.estimatedLoss | currency }}</td>
+            <td>{{ claim.createdAt | date:'shortDate' }}</td>
+          </tr>
+        }
+        @if (filteredClaims.length === 0) {
+          <tr>
+            <td colspan="6" class="text-center">No claims found</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

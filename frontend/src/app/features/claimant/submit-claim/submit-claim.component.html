@@ -1,0 +1,53 @@
+<app-navbar></app-navbar>
+
+<div class="page-container">
+  <div class="card form-card">
+    <h2>Submit a New Claim</h2>
+    
+    @if (successMessage) {
+      <div class="success-msg">{{ successMessage }}</div>
+    }
+    
+    @if (error) {
+      <div class="error-msg">{{ error }}</div>
+    }
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="claimType">Claim Type</label>
+        <select id="claimType" name="claimType" [(ngModel)]="claimData.claimType">
+          <option value="MOTOR">Motor</option>
+          <option value="PROPERTY">Property</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="incidentDate">Incident Date</label>
+          <input type="datetime-local" id="incidentDate" name="incidentDate" [(ngModel)]="claimData.incidentDate" required>
+        </div>
+        <div class="form-group">
+          <label for="estimatedLoss">Estimated Loss ($)</label>
+          <input type="number" id="estimatedLoss" name="estimatedLoss" [(ngModel)]="claimData.estimatedLoss" required min="0">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="policyNumber">Policy Number</label>
+        <input type="text" id="policyNumber" name="policyNumber" [(ngModel)]="claimData.policyNumber" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="incidentLocation">Incident Location</label>
+        <input type="text" id="incidentLocation" name="incidentLocation" [(ngModel)]="claimData.incidentLocation" required>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" [(ngModel)]="claimData.description" rows="4" required></textarea>
+      </div>
+      
+      <button type="submit" class="primary-btn">Submit Claim</button>
+    </form>
+  </div>
+</div>
